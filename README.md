@@ -15,12 +15,38 @@ extension/   Chrome MV3 — the recommend-only checkout popup
 
 ## Running it
 
+First time, from the repo root:
+
 ```bash
-cd web && npm run dev
+npm run setup
 ```
 
+Then, from the repo root:
+
+```bash
+npm run dev
+```
+
+The root `package.json` holds no dependencies — it only forwards `dev`,
+`build`, `lint` and `start` into `web/`, so you never have to remember which
+directory you are in. `cd web && npm run dev` does the same thing.
+
 To load the extension: open `chrome://extensions`, turn on Developer mode,
-choose **Load unpacked**, and pick the `extension/` folder.
+choose **Load unpacked**, and pick the `extension/` folder. It has no build
+step and no dependencies.
+
+## Deploying to Vercel
+
+The Next.js app lives in `web/`, not at the repo root, so Vercel needs to be
+told where to look. In the Vercel project settings:
+
+**Settings → Build and Deployment → Root Directory → `web`**
+
+Everything else auto-detects. Leave the build and install commands empty.
+
+Without that setting Vercel inspects the repo root, finds a `package.json`
+with no `next` dependency, and fails with *"No Next.js version detected"* —
+the root package is a script forwarder, not the application.
 
 ## The pages, and which agent each one answers for
 
